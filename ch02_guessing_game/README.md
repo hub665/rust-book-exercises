@@ -4,41 +4,35 @@ A command-line number guessing game written while learning Rust. The crate holds
 
 | Binary | What it is | Chapters |
 | --- | --- | --- |
-| `original` | The guessing game from the Rust Book, built with `rand` and `std::io` | 2 |
-| `refactored` | The same game with selectable difficulty levels, restructured with traits and methods | 10 |
+| `guessing_game` | The guessing game from the Rust Book, built with `rand` and `std::io` | 2 |
+| `guessing_game_diff` | The same game with selectable difficulty levels, restructured with traits and methods | 10 |
 
 ## Run it
 
 From the workspace root:
 
 ```bash
-cargo run -p guessing-game --bin original
-cargo run -p guessing-game --bin refactored
+cargo run -p ch02_guessing_game --bin guessing_game
+cargo run -p ch02_guessing_game --bin guessing_game_diff
 ```
 
-## How the game works
+## How the game works - guessing_game
 
 The program picks a secret number, and you guess until you get it right. After each guess it tells you whether you were too high, too low, or correct. Invalid input is rejected without ending the game.
 
-## The refactor
+## The guessing_game_diff
 
-The refactored version adds difficulty levels:
+In this version I added difficulty levels using traits and methods: the range of the secret number remains thesame for each difficulty, but the number of the allowed guesses are differencr
 
-- **[Level 1 name]:** [range of the secret number, number of allowed guesses, or whatever applies]
-- **[Level 2 name]:** [...]
-- **[Level 3 name]:** [...]
+- **[Easy]:** [number of allowed guesses = 10]
+- **[Medium]:** [number of allowed guesses = 5]
+- **[Hrd]:** [number of allowed guesses = 3]
 
-### What changed from the original
 
-- [e.g. The settings for each level now live in one place instead of being scattered through `main`]
-- [e.g. The comparison of a guess against the secret number is its own function or method]
-- [e.g. Describe the one structural change you're proudest of, and why]
 
-### Chapter 10 concepts used
+### Why the  guessing_game_diff
 
-- **Traits:** [name the trait you defined, what it requires, and why a trait fits this problem]
-- **Methods:** [which types got methods, and what they do]
-- [Any generics or lifetimes you used, or delete this line if you didn't use any]
+I am currently in Chapter 10 of the Rust Book, the Browns Unversity version, I want to apply my knowledge of Traits and also structs and Method from chapter 5 and see how i can use them to improve the guessing game.
 
 ## Example session
 
@@ -48,8 +42,10 @@ The refactored version adds difficulty levels:
 
 ## Tests
 
-None yet. I wrote these before covering testing in the Book. After Chapter 11 I plan to move the comparison logic into a testable function and add unit tests.
+None yet. I wrote these before covering testing in the Book, which is the next chapter that i am moving to {Chapter 11}. I will come back to write the test for these codes both of them after chapter 11
 
 ## What I learned
 
-[Two or three sentences. What was awkward in the first version, and what did the traits and methods make easier? Mention one thing that confused you and how you resolved it.]
+I am currently in chapter 10 and i am trying to fully understand how lifetimes works, which means I still have couple of Youtube videos to watch 
+
+
